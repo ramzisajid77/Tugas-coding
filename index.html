@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Ayam D'Celup — Ayam crispy dengan saus pilihan: Mentai, Keju, Sadis, BBQ, Lada Hitam." />
+  <title>Ayam D'Celup — Chicken & Sauce</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+
+<head>
+    <title>Website dari Localhost</title>
+  </head>
+  <body>
+    <h1>Halo! Website ini berjalan di localhost</h1>
+  </body>
+</html>
+
+<body>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1 class="site-title">Ayam D'Celup</h1>
+          <p class="subtitle">Renyah, Gurih, Saus Spesial</p>
+        </div>
+      </div>
+
+      <nav class="nav-actions" aria-label="Aksi">
+        <div class="search">
+          <input id="searchInput" type="search" placeholder="Cari menu atau saus..." aria-label="Cari menu" />
+        </div>
+        <select id="filterSelect" aria-label="Filter saus">
+          <option value="all">Semua Saus</option>
+          <option value="Mentai">Mentai</option>
+          <option value="Keju">Keju</option>
+          <option value="Sadis">Sadis</option>
+          <option value="BBQ">BBQ</option>
+          <option value="Lada Hitam">Lada Hitam</option>
+        </select>
+        <button id="btnTheme" class="btn muted" title="Toggle theme"><span class="material-symbols-outlined">dark_mode</span></button>
+        <button id="openCartBtn" class="cart-toggle" aria-label="Buka Keranjang">
+          <span class="material-symbols-outlined">shopping_cart</span>
+          <span id="cartBadge" class="cart-badge">0</span>
+        </button>
+        <div style="display:flex;align-items:center;gap:12px">
+          <small id="userDisplay" style="color:#6b4a2a;font-weight:700"></small>
+          <button id="btnLogout" class="btn muted" title="Logout"><span class="material-symbols-outlined">logout</span></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-left">
+          <h2>Spesial Hari Ini — Ayam Crispy Saus Mentai</h2>
+          <p class="hero-sub">Garing di luar, juicy di dalam. Pilih saus favoritmu — gratis kentang kecil untuk paket hemat.</p>
+          <div class="hero-cta">
+            <button id="scrollMenu" class="btn primary">Lihat Menu</button>
+            <button id="btnSpecial" class="btn muted">Promo</button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <img src="./images/logo.png" alt="Logo Kedai HEPIyou" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="container content">
+      <div class="grid">
+        <section class="card menu-column" aria-labelledby="menu-heading">
+          <div class="card-header">
+            <h2 id="menu-heading">Menu Spesial</h2>
+            <p class="muted-text">Klik "Pesan" untuk memilih saus & level pedas.</p>
+          </div>
+          <div id="searchMessage"></div>
+          <div id="menuList" class="menu-list" role="list"></div>
+        </section>
+
+        <aside class="card order-column" aria-labelledby="cart-heading">
+          <div class="card-header">
+            <h2 id="cart-heading">Pesanan Anda</h2>
+            <p class="muted-text">Atur jumlah & checkout</p>
+          </div>
+
+          <div class="cart-area">
+            <div class="cart-controls">
+              <button id="btnClear" class="btn muted"><span class="material-symbols-outlined">delete</span> Bersihkan</button>
+              <div id="cartCount" class="cart-count">0 item</div>
+            </div>
+
+            <ul id="pesananList" class="pesanan-list" role="list"></ul>
+
+            <div class="order-footer">
+              <div id="totalHarga" class="total">Total: Rp 0</div>
+              <div class="order-actions">
+                <button id="btnCheckout" class="btn primary"><span class="material-symbols-outlined">payment</span> Checkout</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container testimonials">
+      <h3>Pelanggan Bilang</h3>
+      <div id="testimonialText" class="testimonial-card">"Ayamnya renyah, sausnya mantap!" — Pelanggan</div>
+    </section>
+  </main>
+
+  <section id="sauceModal" class="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <button id="closeSauceModal" class="modal-close" type="button">✕</button>
+      <h3 id="modalMenuTitle">Pilih Saus</h3>
+
+      <div style="margin:12px 0">
+        <label style="display:block;margin-bottom:8px;font-weight:700">Jenis Saus</label>
+        <select id="modalSauceSelect" style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:8px">
+          <!-- options diisi lewat JS -->
+        </select>
+      </div>
+
+      <div style="margin:12px 0">
+        <label style="display:block;margin-bottom:8px;font-weight:700">Pilihan Nasi (Opsional)</label>
+        <select id="modalNasiSelect" style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:8px">
+          <option value="">Tanpa Nasi</option>
+          <option value="nasi-putih">Nasi Putih (+Rp 3.000)</option>
+        </select>
+      </div>
+
+      <div style="text-align:right;margin-top:12px">
+        <button id="confirmAdd" class="btn primary" type="button">Tambahkan ke Keranjang</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="checkoutModal" class="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" id="closeCheckout" type="button">✕</button>
+      <h3>Konfirmasi Pesanan</h3>
+      <div id="checkoutSummary" style="background:#f9fafb;padding:12px;border-radius:8px;margin-bottom:16px;max-height:200px;overflow-y:auto"></div>
+      
+      <div style="margin-bottom:20px">
+        <label style="display:block;margin-bottom:12px;font-weight:700">Pilih Metode Pembayaran</label>
+        
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+          <label style="display:flex;align-items:center;padding:12px;border:2px solid #e5e7eb;border-radius:8px;cursor:pointer;transition:all 0.3s">
+            <input type="radio" name="paymentMethod" value="tunai" checked style="margin-right:8px;cursor:pointer" />
+            <span style="flex:1;cursor:pointer">
+              <strong>💵 Tunai</strong>
+              <small style="display:block;color:#6b4a2a">Bayar saat ambil</small>
+            </span>
+          </label>
+          
+          <label style="display:flex;align-items:center;padding:12px;border:2px solid #e5e7eb;border-radius:8px;cursor:pointer;transition:all 0.3s">
+            <input type="radio" name="paymentMethod" value="qris" style="margin-right:8px;cursor:pointer" />
+            <span style="flex:1;cursor:pointer">
+              <strong>📱 QRIS</strong>
+              <small style="display:block;color:#6b4a2a">Scan & bayar</small>
+            </span>
+          </label>
+          
+          <label style="display:flex;align-items:center;padding:12px;border:2px solid #e5e7eb;border-radius:8px;cursor:pointer;transition:all 0.3s">
+            <input type="radio" name="paymentMethod" value="transfer" style="margin-right:8px;cursor:pointer" />
+            <span style="flex:1;cursor:pointer">
+              <strong>🏦 Transfer Bank</strong>
+              <small style="display:block;color:#6b4a2a">BCA/Mandiri/BRI</small>
+            </span>
+          </label>
+          
+          <label style="display:flex;align-items:center;padding:12px;border:2px solid #e5e7eb;border-radius:8px;cursor:pointer;transition:all 0.3s">
+            <input type="radio" name="paymentMethod" value="ewallets" style="margin-right:8px;cursor:pointer" />
+            <span style="flex:1;cursor:pointer">
+              <strong>💳 E-Wallet</strong>
+              <small style="display:block;color:#6b4a2a">OVO/DANA/GoPay</small>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div id="paymentDetails" style="background:#fef3c7;padding:12px;border-radius:8px;margin-bottom:16px;display:none;border-left:4px solid #f59e0b">
+        <strong style="color:#92400e">📋 Detail Pembayaran:</strong>
+        <div id="paymentDetailText" style="margin-top:8px;color:#78350f;font-size:0.9rem;white-space:pre-line"></div>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <label style="display:block;margin-bottom:8px;font-weight:700">Nama Pemesan</label>
+        <input type="text" id="customerName" placeholder="Masukkan nama Anda" style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:8px;box-sizing:border-box" />
+      </div>
+
+      <div style="margin-bottom:16px">
+        <label style="display:block;margin-bottom:8px;font-weight:700">Nomor WhatsApp (Opsional)</label>
+        <input type="tel" id="customerPhone" placeholder="08xx-xxxx-xxxx" style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:8px;box-sizing:border-box" />
+      </div>
+
+      <div class="modal-actions" style="display:flex;gap:12px">
+        <button id="confirmCheckout" type="button" class="btn primary" style="flex:1">✅ Konfirmasi & Bayar</button>
+        <button id="closeCheckout2" type="button" class="btn muted">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="nasiModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <button class="modal-close" id="closeNasiModal" aria-label="Tutup">✕</button>
+      <h3>Pilih Jenis Nasi</h3>
+      <p style="color:#6b4a2a;font-size:0.95rem">Pilih nasi untuk pesanan ini </p>
+      <div id="nasiOptions"></div>
+      <input type="hidden" id="nasiModalIndex" value="0" />
+      <div class="modal-actions">
+        <button id="confirmNasi" class="btn primary">Konfirmasi</button>
+        <button class="btn muted" onclick="document.getElementById('nasiModal').setAttribute('aria-hidden','true')">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="container footer">
+    <small>Ayam D'Celup • Hangat, Gurih, Menggoda — © 2025</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

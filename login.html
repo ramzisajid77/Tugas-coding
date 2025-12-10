@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — Ayam D'Celup</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    body { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: linear-gradient(135deg, #d97706, #b45309); }
+    .login-container { background: #fff; padding: 40px; border-radius: 16px; width: 100%; max-width: 400px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .login-header { text-align: center; margin-bottom: 30px; }
+    .login-header h1 { margin: 0; color: #d97706; font-size: 1.8rem; }
+    .login-header p { margin: 8px 0 0; color: #6b4a2a; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: 700; color: #1f2937; }
+    .form-group input { width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 1rem; font-family: inherit; }
+    .form-group input:focus { outline: none; border-color: #d97706; box-shadow: 0 0 0 3px rgba(217,119,6,0.1); }
+    .role-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .role-option { position: relative; }
+    .role-option input { display: none; }
+    .role-option label { 
+      display: block; padding: 16px; text-align: center; border: 2px solid #e5e7eb; border-radius: 8px; 
+      cursor: pointer; font-weight: 700; color: #6b4a2a; transition: all 0.3s;
+    }
+    .role-option input:checked + label { border-color: #d97706; background: #fff7f1; color: #d97706; }
+    .btn-login { width: 100%; padding: 12px; background: linear-gradient(90deg, #d97706, #b45309); color: #fff; border: none; border-radius: 8px; font-weight: 800; font-size: 1rem; cursor: pointer; }
+    .btn-login:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(217,119,6,0.3); }
+    .demo-info { background: #f0f9ff; padding: 12px; border-radius: 8px; margin-top: 16px; font-size: 0.9rem; color: #0c4a6e; }
+    .demo-info strong { color: #0369a1; }
+    .error { color: #dc2626; font-size: 0.9rem; margin-top: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-header">
+      <h1>🍗 Ayam D'Celup</h1>
+      <p>Masuk ke Akun Anda</p>
+    </div>
+
+    <form id="loginForm">
+      <!-- Role Selector -->
+      <label style="display:block;margin-bottom:16px;font-weight:700">Anda Adalah?</label>
+      <div class="role-selector">
+        <div class="role-option">
+          <input type="radio" id="roleBuyer" name="role" value="buyer" checked />
+          <label for="roleBuyer">👤 Pembeli</label>
+        </div>
+        <div class="role-option">
+          <input type="radio" id="roleSeller" name="role" value="seller" />
+          <label for="roleSeller">👨‍💼 Penjual</label>
+        </div>
+      </div>
+
+      <!-- Form Fields -->
+      <div class="form-group">
+        <label>Username / Email</label>
+        <input type="text" id="username" placeholder="Masukkan username" required />
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Masukkan password" required />
+      </div>
+
+      <div class="error" id="errorMsg"></div>
+
+      <button type="submit" class="btn-login">Masuk</button>
+    </form>
+
+    <div class="demo-info">
+      <strong>Demo Account:</strong><br>
+      👤 Pembeli: user / user123<br>
+      👨‍💼 Penjual: admin / admin123
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const role = document.querySelector('input[name="role"]:checked').value;
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const errorMsg = document.getElementById('errorMsg');
+
+      // Simple validation (in real app, use backend auth)
+      const users = {
+        buyer: { username: 'user', password: 'user123' },
+        seller: { username: 'admin', password: 'admin123' }
+      };
+
+      if (users[role].username === username && users[role].password === password) {
+        // Simpan session
+        sessionStorage.setItem('userRole', role);
+        sessionStorage.setItem('username', username);
+        sessionStorage.setItem('loginTime', new Date().toLocaleString('id-ID'));
+        
+        // Redirect
+        if (role === 'buyer') {
+          window.location.href = 'index.html';
+        } else {
+          window.location.href = 'admin.html';
+        }
+      } else {
+        errorMsg.textContent = '❌ Username atau Password salah!';
+        errorMsg.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

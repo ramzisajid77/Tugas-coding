@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin — Kelola Pesanan Ayam D'Celup</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <style>
+    .admin-container { display: flex; min-height: 100vh; }
+    .admin-sidebar { width: 250px; background: linear-gradient(180deg, #d97706, #b45309); color: #fff; padding: 20px; }
+    .admin-sidebar h2 { margin: 0 0 20px; font-size: 1.2rem; }
+    .admin-sidebar a { display: block; padding: 12px; margin: 8px 0; border-radius: 8px; color: #fff; text-decoration: none; background: rgba(255,255,255,0.1); cursor: pointer; }
+    .admin-sidebar a:hover { background: rgba(255,255,255,0.2); }
+    .admin-sidebar a.active { background: rgba(255,255,255,0.3); font-weight: 700; }
+    .admin-main { flex: 1; padding: 30px; background: #fff7f1; }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    .admin-header h1 { margin: 0; }
+    .btn-logout { padding: 10px 15px; background: #ff3b30; color: #fff; border: none; border-radius: 8px; cursor: pointer; }
+    .order-card { background: #fff; padding: 16px; border-radius: 12px; margin-bottom: 16px; border-left: 4px solid #d97706; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .order-id { font-weight: 800; color: #d97706; }
+    .order-status { padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; }
+    .status-pending { background: #fef3c7; color: #92400e; }
+    .status-ready { background: #d1fae5; color: #065f46; }
+    .status-done { background: #dbeafe; color: #0c4a6e; }
+    .order-items { background: #f9fafb; padding: 12px; border-radius: 8px; margin: 12px 0; font-size: 0.95rem; }
+    .order-item { padding: 6px 0; border-bottom: 1px solid #e5e7eb; }
+    .order-item:last-child { border: none; }
+    .order-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+    .order-total { font-weight: 800; font-size: 1.1rem; color: #d97706; }
+    .order-actions { display: flex; gap: 8px; }
+    .btn-small { padding: 6px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 0.85rem; }
+    .btn-approve { background: #10b981; color: #fff; }
+    .btn-done { background: #3b82f6; color: #fff; }
+    .btn-delete { background: #ef4444; color: #fff; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 30px; }
+    .stat-card { background: #fff; padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .stat-value { font-size: 2rem; font-weight: 800; color: #d97706; }
+    .stat-label { color: #6b4a2a; margin-top: 8px; }
+    .filter-actions { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+    .filter-actions select, .filter-actions input { padding: 8px 12px; border: 1px solid #e5e7eb; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+    <!-- Sidebar -->
+    <div class="admin-sidebar">
+      <h2>⚙️ Admin</h2>
+      <a class="nav-link active" data-view="pesanan">📋 Pesanan</a>
+      <a class="nav-link" data-view="laporan">📊 Laporan</a>
+      <a class="nav-link" data-view="pengaturan">⚙️ Pengaturan</a>
+      <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.2); margin: 20px 0;">
+      <button class="btn-logout">🚪 Logout</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="admin-main">
+      <div class="admin-header">
+        <h1>Dashboard Admin — Kelola Pesanan</h1>
+        <div id="userInfo" style="text-align:right">
+          <div id="adminUser" style="font-weight:700">Admin</div>
+          <small style="color:#6b4a2a">Ayam D'Celup</small>
+          <button id="btnAdminLogout" class="btn muted" style="margin-top:8px;padding:6px 12px">🚪 Logout</button>
+        </div>
+      </div>
+
+      <!-- View: Pesanan -->
+      <div id="viewPesanan" class="view-content">
+        <!-- Stats -->
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-value" id="totalPending">0</div>
+            <div class="stat-label">Pesanan Pending</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="totalReady">0</div>
+            <div class="stat-label">Siap Diambil</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="totalDone">0</div>
+            <div class="stat-label">Selesai Hari Ini</div>
+          </div>
+        </div>
+
+        <!-- Filter -->
+        <div class="filter-actions">
+          <select id="filterStatus">
+            <option value="all">Semua Status</option>
+            <option value="pending">Pending</option>
+            <option value="ready">Siap Diambil</option>
+            <option value="done">Selesai</option>
+          </select>
+          <input type="text" id="searchOrder" placeholder="Cari by ID..." />
+          <button class="btn primary" onclick="location.reload()">🔄 Refresh</button>
+        </div>
+
+        <!-- Orders List -->
+        <div id="ordersList"></div>
+      </div>
+
+      <!-- View: Laporan -->
+      <div id="viewLaporan" class="view-content" style="display:none">
+        <h2>📊 Laporan Penjualan</h2>
+        <div class="stat-card" style="text-align:left">
+          <p><strong>Total Pesanan Hari Ini:</strong> <span id="reportTotal">0</span></p>
+          <p><strong>Total Pendapatan:</strong> <span id="reportRevenue">Rp 0</span></p>
+          <p><strong>Menu Terlaris:</strong> <span id="reportTopMenu">-</span></p>
+        </div>
+      </div>
+
+      <!-- View: Pengaturan -->
+      <div id="viewPengaturan" class="view-content" style="display:none">
+        <h2>⚙️ Pengaturan</h2>
+        <div class="card">
+          <label><input type="checkbox" id="notifSound" checked /> Aktifkan Suara Notifikasi</label>
+          <label><input type="checkbox" id="notifDesktop" checked /> Desktop Notification</label>
+          <button class="btn primary" onclick="alert('Pengaturan disimpan!')">💾 Simpan</button>
+          <button class="btn muted" onclick="clearAllOrders()">🗑️ Hapus Semua Pesanan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
